@@ -1,0 +1,50 @@
+{
+    "version": "0.8.0",
+    "description": "A modern task manager for Windows, built with Rust and GPUI Kit",
+    "homepage": "https://argustask.com",
+    "license": "AGPL-3.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_x64.exe#/argus.exe",
+            "hash": "cb58ed8061b9457cd30c8088fac00eba2efef4f2d23942c8344169c26aae993b"
+        }
+    },
+    "bin": "argus.exe",
+    "shortcuts": [
+        [
+            "argus.exe",
+            "Argus"
+        ]
+    ],
+    "post_install": [
+        "$cfgPath = Join-Path $env:APPDATA 'dev.argus.taskmanager\\settings.json'",
+        "try {",
+        "    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)",
+        "    $cfg = if (Test-Path -LiteralPath $cfgPath) { [System.IO.File]::ReadAllText($cfgPath, $utf8NoBom) | ConvertFrom-Json } else { [PSCustomObject]@{} }",
+        "    if ($null -eq $cfg) { $cfg = [PSCustomObject]@{} }",
+        "    $dirty = $false",
+        "    foreach ($k in @('updateCheck', 'updateNotify')) {",
+        "        if (-not $cfg.PSObject.Properties[$k] -or $cfg.$k -ne $false) { $cfg | Add-Member -NotePropertyName $k -NotePropertyValue $false -Force; $dirty = $true }",
+        "    }",
+        "    if ($dirty -or -not (Test-Path -LiteralPath $cfgPath)) {",
+        "        [System.IO.Directory]::CreateDirectory((Split-Path $cfgPath -Parent)) | Out-Null",
+        "        [System.IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json -Depth 100) + \"`r`n\", $utf8NoBom)",
+        "    }",
+        "} catch {",
+        "    warn \"Could not update '$cfgPath' to disable update checks: $($_.Exception.Message)\"",
+        "}"
+    ],
+    "checkver": {
+        "github": "https://github.com/Ray-lea/Argus"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_x64.exe#/argus.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}

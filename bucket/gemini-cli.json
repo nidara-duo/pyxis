@@ -1,0 +1,54 @@
+{
+    "version": "0.73.0",
+    "description": "An open-source AI agent that brings the power of Gemini directly into your terminal",
+    "homepage": "https://geminicli.com",
+    "license": "Apache-2.0",
+    "depends": "nodejs-lts",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/google-gemini/gemini-cli/releases/download/v0.73.0/gemini-cli-bundle.zip",
+            "hash": "e938d0f8867f18a0a04597252dc7cc65d3a1ee784d5e243605a21223ca147d16"
+        }
+    },
+    "pre_install": "$nodePath = Get-AppFilePath 'nodejs-lts' 'node.exe'; if ($nodePath) { $env:PATH = \"$(Split-Path $nodePath);$env:PATH\" }",
+    "bin": [
+        [
+            "node.exe",
+            "gemini",
+            "\"$dir\\gemini.js\""
+        ]
+    ],
+    "post_install": [
+        "$cfgPath = Join-Path $env:USERPROFILE '.gemini\\settings.json'",
+        "try {",
+        "    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)",
+        "    $cfg = if (Test-Path -LiteralPath $cfgPath) { [System.IO.File]::ReadAllText($cfgPath, $utf8NoBom) | ConvertFrom-Json } else { [PSCustomObject]@{} }",
+        "    if ($null -eq $cfg) { $cfg = [PSCustomObject]@{} }",
+        "    if (-not $cfg.PSObject.Properties['general'] -or $null -eq $cfg.general) { $cfg | Add-Member -NotePropertyName 'general' -NotePropertyValue ([PSCustomObject]@{}) -Force }",
+        "    $dirty = $false",
+        "    foreach ($k in @('enableAutoUpdate', 'enableAutoUpdateNotification')) {",
+        "        if (-not $cfg.general.PSObject.Properties[$k] -or $cfg.general.$k -ne $false) { $cfg.general | Add-Member -NotePropertyName $k -NotePropertyValue $false -Force; $dirty = $true }",
+        "    }",
+        "    if ($dirty -or -not (Test-Path -LiteralPath $cfgPath)) {",
+        "        [System.IO.Directory]::CreateDirectory((Split-Path $cfgPath -Parent)) | Out-Null",
+        "        [System.IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json -Depth 100) + \"`r`n\", $utf8NoBom)",
+        "    }",
+        "} catch {",
+        "    warn \"Could not update '$cfgPath' to disable auto-updates: $($_.Exception.Message)\"",
+        "}"
+    ],
+    "checkver": {
+        "github": "https://github.com/google-gemini/gemini-cli"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/google-gemini/gemini-cli/releases/download/v$version/gemini-cli-bundle.zip"
+            }
+        },
+        "hash": {
+            "url": "https://api.github.com/repos/google-gemini/gemini-cli/releases/tags/v$version",
+            "jsonpath": "$.assets[?(@.name == 'gemini-cli-bundle.zip')].digest"
+        }
+    }
+}

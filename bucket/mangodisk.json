@@ -1,0 +1,32 @@
+{
+    "version": "3.0.0",
+    "description": "Safety-first disk cleaner and space analyzer with duplicate cleanup, app uninstall, and system optimization",
+    "homepage": "https://mangodisk.app",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/harry0703/MangoDisk/releases/download/v3.0.0/MangoDisk-3.0.0-windows-portable.exe#/MangoDisk.exe",
+            "hash": "d1b7c5b180d4ffa42951190e39466b8945c4d4ef01b68b19d29616c1ff42b2ed"
+        }
+    },
+    "shortcuts": [
+        [
+            "MangoDisk.exe",
+            "MangoDisk"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/harry0703/MangoDisk"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/harry0703/MangoDisk/releases/download/v$version/MangoDisk-$version-windows-portable.exe#/MangoDisk.exe"
+            }
+        },
+        "hash": {
+            "url": "https://api.github.com/repos/harry0703/MangoDisk/releases/tags/v$version",
+            "jsonpath": "$.assets[?(@.name == '$basename')].digest"
+        }
+    }
+}

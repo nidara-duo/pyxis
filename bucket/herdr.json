@@ -1,0 +1,54 @@
+{
+    "version": "0.1.21",
+    "description": "Desktop app for terminals and coding agents",
+    "homepage": "https://herdr.dev",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://releases.herdr.dev/app/0.1.21/herdr-app-windows-x86_64.tar.gz",
+            "hash": "f3aa46d831b820315c5df0a07be39cbe7e88adbc0c5fbd648ab3c357806621f1"
+        }
+    },
+    "extract_dir": "herdr-app",
+    "shortcuts": [
+        [
+            "herdr-app.exe",
+            "Herdr"
+        ]
+    ],
+    "env_set": {
+        "HERDR_APP_NO_UPDATE": "1"
+    },
+    "post_install": [
+        "$appDir = if (-not [string]::IsNullOrEmpty($env:HERDR_APP_HOME)) { $env:HERDR_APP_HOME } elseif (-not [string]::IsNullOrEmpty($env:XDG_CONFIG_HOME)) { Join-Path $env:XDG_CONFIG_HOME 'herdr-app' } else { Join-Path $env:USERPROFILE '.config\\herdr-app' }",
+        "$cfgPath = Join-Path $appDir 'settings.json'",
+        "try {",
+        "    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)",
+        "    $cfg = if (Test-Path -LiteralPath $cfgPath) { [System.IO.File]::ReadAllText($cfgPath, $utf8NoBom) | ConvertFrom-Json } else { [PSCustomObject]@{} }",
+        "    if ($null -eq $cfg) { $cfg = [PSCustomObject]@{} }",
+        "    $dirty = $false",
+        "    if (-not $cfg.PSObject.Properties['updates'] -or $cfg.updates -ne 'off') { $cfg | Add-Member -NotePropertyName 'updates' -NotePropertyValue 'off' -Force; $dirty = $true }",
+        "    if ($dirty -or -not (Test-Path -LiteralPath $cfgPath)) {",
+        "        [System.IO.Directory]::CreateDirectory($appDir) | Out-Null",
+        "        [System.IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json -Depth 100) + \"`r`n\", $utf8NoBom)",
+        "    }",
+        "} catch {",
+        "    warn \"Could not update '$cfgPath' to configure Herdr: $($_.Exception.Message)\"",
+        "}"
+    ],
+    "checkver": {
+        "url": "https://releases.herdr.dev/app/latest.json",
+        "jsonpath": "$.version"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://releases.herdr.dev/app/$version/herdr-app-windows-x86_64.tar.gz"
+            }
+        },
+        "hash": {
+            "url": "https://releases.herdr.dev/app/latest.json",
+            "jsonpath": "$.targets['windows-x86_64'].sha256"
+        }
+    }
+}
