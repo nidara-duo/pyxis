@@ -23,6 +23,7 @@ scoop install pyxis/rake
 | `concat` | x64 (`64bit`) | The open-source CapCut alternative (with MCP) | [jub0t/Concat](https://github.com/jub0t/Concat) |
 | `gemini-cli` | x64 (`64bit`) | An open-source AI agent that brings the power of Gemini directly into your terminal | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) |
 | `herdr` | x64 (`64bit`) | Desktop app for terminals and coding agents | [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) |
+| `imgpui` | x64 (`64bit`) | Minimalist, GPU-accelerated desktop image viewer written in Rust with GPUI | [nidara-duo/imgpui](https://github.com/nidara-duo/imgpui) |
 | `kilocode` | x64 (`64bit`) | The AI coding agent built for the terminal | [Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode) |
 | `mangodisk` | x64 (`64bit`) | Safety-first disk cleaner and space analyzer with duplicate cleanup, app uninstall, and system optimization | [harry0703/MangoDisk](https://github.com/harry0703/MangoDisk) |
 | `rake` | x64 (`64bit`) | Scoop-compatible package manager for Windows written in Rust | [nidara-duo/rake](https://github.com/nidara-duo/rake) |

@@ -1,0 +1,32 @@
+{
+    "version": "0.1.1",
+    "description": "Minimalist, GPU-accelerated desktop image viewer written in Rust with GPUI",
+    "homepage": "https://github.com/nidara-duo/imgpui",
+    "license": "GPL-3.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/nidara-duo/imgpui/releases/download/v0.1.1/imgpui-x86_64-pc-windows-msvc.zip",
+            "hash": "0e9132a5cddda2f833b734abbbad0b429f6522d79869b350828cbe4b03ec5b44"
+        }
+    },
+    "bin": "imgpui.exe",
+    "shortcuts": [
+        [
+            "imgpui.exe",
+            "imgpui"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/nidara-duo/imgpui"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/nidara-duo/imgpui/releases/download/v$version/imgpui-x86_64-pc-windows-msvc.zip"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
