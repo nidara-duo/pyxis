@@ -1,0 +1,33 @@
+{
+  "version": "0.2026.12.13.c2ee748",
+  "description": "Verified Rust for low-level systems code",
+  "homepage": "https://github.com/verus-lang/verus",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/verus-lang/verus/releases/download/release/0.2026.12.13.c2ee748/verus-0.2026.12.13.c2ee748-x86-win.zip",
+      "hash": "71f396cb014bce5a5dbe5cc90e23ad04974131c6d4e3560389dab24e2e3e35d1",
+      "extract_dir": "verus-x86-win"
+    }
+  },
+  "bin": [
+    "verus.exe",
+    "cargo-verus.exe"
+  ],
+  "checkver": {
+    "url": "https://api.github.com/repos/verus-lang/verus/releases/latest",
+    "jsonpath": "$.tag_name",
+    "regex": "release/(.+)"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/verus-lang/verus/releases/download/release/$version/verus-$version-x86-win.zip"
+      }
+    },
+    "hash": {
+      "url": "https://api.github.com/repos/verus-lang/verus/releases/tags/release/$version",
+      "regex": "(?s)verus-$version-x86-win\\.zip.*?\"digest\":\\s*\"sha256:$sha256\""
+    }
+  }
+}
