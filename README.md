@@ -27,6 +27,9 @@ scoop install pyxis/rake
 | `kilocode` | x64 (`64bit`) | The AI coding agent built for the terminal | [Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode) |
 | `mangodisk` | x64 (`64bit`) | Safety-first disk cleaner and space analyzer with duplicate cleanup, app uninstall, and system optimization | [harry0703/MangoDisk](https://github.com/harry0703/MangoDisk) |
 | `rake` | x64 (`64bit`) | Scoop-compatible package manager for Windows written in Rust | [nidara-duo/rake](https://github.com/nidara-duo/rake) |
+| `rscode` | x64 (`64bit`) | Visual Studio Code rebuilt in Rust | [rokartur/rscode](https://github.com/rokartur/rscode) |
+| `sculta` | x64 (`64bit`) | Pure-Rust 3D modeling engine for AI agents (CLI + MCP server) | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) |
+| `verus` | x64 (`64bit`) | Verified Rust for low-level systems code | [verus-lang/verus](https://github.com/verus-lang/verus) |
 
 ## Updates
 
