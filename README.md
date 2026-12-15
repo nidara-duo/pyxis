@@ -17,19 +17,19 @@ scoop install pyxis/rake
 
 ## Packages
 
-| Package | Architecture | Description | Upstream |
-| :--- | :--- | :--- | :--- |
-| `argus` | x64 (`64bit`) | A modern task manager for Windows, built with Rust and GPUI Kit | [Ray-lea/Argus](https://github.com/Ray-lea/Argus) |
-| `concat` | x64 (`64bit`) | The open-source CapCut alternative (with MCP) | [jub0t/Concat](https://github.com/jub0t/Concat) |
-| `gemini-cli` | x64 (`64bit`) | An open-source AI agent that brings the power of Gemini directly into your terminal | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) |
-| `herdr` | x64 (`64bit`) | Desktop app for terminals and coding agents | [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) |
-| `imgpui` | x64 (`64bit`) | Minimalist, GPU-accelerated desktop image viewer written in Rust with GPUI | [nidara-duo/imgpui](https://github.com/nidara-duo/imgpui) |
-| `kilocode` | x64 (`64bit`) | The AI coding agent built for the terminal | [Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode) |
-| `mangodisk` | x64 (`64bit`) | Safety-first disk cleaner and space analyzer with duplicate cleanup, app uninstall, and system optimization | [harry0703/MangoDisk](https://github.com/harry0703/MangoDisk) |
-| `rake` | x64 (`64bit`) | Scoop-compatible package manager for Windows written in Rust | [nidara-duo/rake](https://github.com/nidara-duo/rake) |
-| `rscode` | x64 (`64bit`) | Visual Studio Code rebuilt in Rust | [rokartur/rscode](https://github.com/rokartur/rscode) |
-| `sculta` | x64 (`64bit`) | Pure-Rust 3D modeling engine for AI agents (CLI + MCP server) | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) |
-| `verus` | x64 (`64bit`) | Verified Rust for low-level systems code | [verus-lang/verus](https://github.com/verus-lang/verus) |
+| Package | Description | Upstream |
+| :--- | :--- | :--- |
+| `argus` | A modern task manager for Windows, built with Rust and GPUI Kit | [Ray-lea/Argus](https://github.com/Ray-lea/Argus) |
+| `concat` | The open-source CapCut alternative (with MCP) | [jub0t/Concat](https://github.com/jub0t/Concat) |
+| `gemini-cli` | An open-source AI agent that brings the power of Gemini directly into your terminal | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) |
+| `herdr` | Desktop app for terminals and coding agents | [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) |
+| `imgpui` | Minimalist, GPU-accelerated desktop image viewer written in Rust with GPUI | [nidara-duo/imgpui](https://github.com/nidara-duo/imgpui) |
+| `kilocode` | The AI coding agent built for the terminal | [Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode) |
+| `mangodisk` | Safety-first disk cleaner and space analyzer with duplicate cleanup, app uninstall, and system optimization | [harry0703/MangoDisk](https://github.com/harry0703/MangoDisk) |
+| `rake` | Scoop-compatible package manager for Windows written in Rust | [nidara-duo/rake](https://github.com/nidara-duo/rake) |
+| `rscode` | Visual Studio Code rebuilt in Rust | [rokartur/rscode](https://github.com/rokartur/rscode) |
+| `sculta` | Pure-Rust 3D modeling engine for AI agents (CLI + MCP server) | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) |
+| `verus` | Verified Rust for low-level systems code | [verus-lang/verus](https://github.com/verus-lang/verus) |
 
 ## Updates
 
