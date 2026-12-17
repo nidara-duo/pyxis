@@ -19,6 +19,7 @@ scoop install pyxis/rake
 
 | Package | Description | Upstream |
 | :--- | :--- | :--- |
+| `ardia` | Free, open-source Chromium browser with Arc's sidebar, Dia's polish, and built-in uBlock Origin | [ardia-browser/ardia](https://github.com/ardia-browser/ardia) |
 | `argus` | A modern task manager for Windows, built with Rust and GPUI Kit | [Ray-lea/Argus](https://github.com/Ray-lea/Argus) |
 | `concat` | The open-source CapCut alternative (with MCP) | [jub0t/Concat](https://github.com/jub0t/Concat) |
 | `gemini-cli` | An open-source AI agent that brings the power of Gemini directly into your terminal | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) |

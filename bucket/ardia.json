@@ -1,0 +1,60 @@
+{
+    "version": "0.2.51",
+    "description": "Free, open-source Chromium browser with Arc's sidebar, Dia's polish, and built-in uBlock Origin",
+    "homepage": "https://ardia.dev",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.51/Ardia-0.2.51-windows-x64-setup.exe",
+            "hash": "adda4537aef5f1eed78c47bfa271cccab42c9551dcceb557b13915bb52f7afb8"
+        }
+    },
+    "innosetup": true,
+    "bin": [
+        [
+            "Ardia.exe",
+            "ardia"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Ardia.exe",
+            "Ardia"
+        ]
+    ],
+    "post_install": [
+        "if ((Test-Path -LiteralPath \"$dir\\Ardia,1.ico\") -and -not (Test-Path -LiteralPath \"$dir\\Ardia.ico\")) {",
+        "    Move-Item -LiteralPath \"$dir\\Ardia,1.ico\" -Destination \"$dir\\Ardia.ico\" -Force",
+        "}",
+        "Get-ChildItem -LiteralPath $dir -Filter 'Ardia,*.ico' -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue",
+        "$cfgPath = Join-Path $env:LOCALAPPDATA 'Ardia\\update-settings.json'",
+        "try {",
+        "    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)",
+        "    $cfg = if (Test-Path -LiteralPath $cfgPath) { [System.IO.File]::ReadAllText($cfgPath, $utf8NoBom) | ConvertFrom-Json } else { [PSCustomObject]@{} }",
+        "    if ($null -eq $cfg) { $cfg = [PSCustomObject]@{} }",
+        "    $dirty = $false",
+        "    foreach ($k in @('SUEnableAutomaticChecks', 'SUAutomaticallyUpdate')) {",
+        "        if (-not $cfg.PSObject.Properties[$k] -or $cfg.$k -ne $false) { $cfg | Add-Member -NotePropertyName $k -NotePropertyValue $false -Force; $dirty = $true }",
+        "    }",
+        "    if ($dirty -or -not (Test-Path -LiteralPath $cfgPath)) {",
+        "        [System.IO.Directory]::CreateDirectory((Split-Path $cfgPath -Parent)) | Out-Null",
+        "        [System.IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json -Depth 100) + \"`r`n\", $utf8NoBom)",
+        "    }",
+        "} catch {",
+        "    warn \"Could not update '$cfgPath' to disable update checks: $($_.Exception.Message)\"",
+        "}"
+    ],
+    "checkver": {
+        "github": "https://github.com/ardia-browser/ardia"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ardia-browser/ardia/releases/download/v$version/Ardia-$version-windows-x64-setup.exe"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
