@@ -22,6 +22,7 @@ scoop install pyxis/rake
 | `argus` | A modern task manager for Windows, built with Rust and GPUI Kit | [Ray-lea/Argus](https://github.com/Ray-lea/Argus) |
 | `concat` | The open-source CapCut alternative (with MCP) | [jub0t/Concat](https://github.com/jub0t/Concat) |
 | `gemini-cli` | An open-source AI agent that brings the power of Gemini directly into your terminal | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) |
+| `goose` | Open source AI agent for coding, research, and automation (CLI) | [aaif-goose/goose](https://github.com/aaif-goose/goose) |
 | `herdr` | Desktop app for terminals and coding agents | [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) |
 | `imgpui` | Minimalist, GPU-accelerated desktop image viewer written in Rust with GPUI | [nidara-duo/imgpui](https://github.com/nidara-duo/imgpui) |
 | `kilocode` | The AI coding agent built for the terminal | [Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode) |

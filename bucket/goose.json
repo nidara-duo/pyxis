@@ -1,0 +1,28 @@
+{
+    "version": "1.63.0",
+    "description": "Open source AI agent for coding, research, and automation (CLI)",
+    "homepage": "https://goose-docs.ai",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/aaif-goose/goose/releases/download/v1.63.0/goose-x86_64-pc-windows-msvc.zip",
+            "hash": "240be9523efb0ff7464435117fe97d96858ef52731aa6b96e81c50bb61809a3f"
+        }
+    },
+    "extract_dir": "goose-package",
+    "bin": "goose.exe",
+    "checkver": {
+        "github": "https://github.com/aaif-goose/goose"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/aaif-goose/goose/releases/download/v$version/goose-x86_64-pc-windows-msvc.zip"
+            }
+        },
+        "hash": {
+            "url": "https://api.github.com/repos/aaif-goose/goose/releases/tags/v$version",
+            "jsonpath": "$.assets[?(@.name == 'goose-x86_64-pc-windows-msvc.zip')].digest"
+        }
+    }
+}
