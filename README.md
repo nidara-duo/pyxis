@@ -22,6 +22,7 @@ scoop install pyxis/rake
 | `ardia` | Free, open-source Chromium browser with Arc's sidebar, Dia's polish, and built-in uBlock Origin | [ardia-browser/ardia](https://github.com/ardia-browser/ardia) |
 | `argus` | A modern task manager for Windows, built with Rust and GPUI Kit | [Ray-lea/Argus](https://github.com/Ray-lea/Argus) |
 | `concat` | The open-source CapCut alternative (with MCP) | [jub0t/Concat](https://github.com/jub0t/Concat) |
+| `deskdive` | Native desktop control for AI agents and coding tools | [lymvista/DeskDive](https://github.com/lymvista/DeskDive) |
 | `gemini-cli` | An open-source AI agent that brings the power of Gemini directly into your terminal | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) |
 | `goose` | Open source AI agent for coding, research, and automation (CLI) | [aaif-goose/goose](https://github.com/aaif-goose/goose) |
 | `herdr` | Desktop app for terminals and coding agents | [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) |
