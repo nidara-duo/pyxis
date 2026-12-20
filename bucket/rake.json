@@ -1,12 +1,12 @@
 {
-    "version": "0.2.2",
+    "version": "0.2.3",
     "description": "Scoop-compatible package manager for Windows written in Rust",
     "homepage": "https://github.com/nidara-duo/rake",
     "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nidara-duo/rake/releases/download/v0.2.2/rake-x86_64-pc-windows-msvc.zip",
-            "hash": "d1be486a224e1b68027adc20578605ed844e77ed7120d80b37f43434347716bb"
+            "url": "https://github.com/nidara-duo/rake/releases/download/v0.2.3/rake-x86_64-pc-windows-msvc.zip",
+            "hash": "38fc1c329f0f29f5d01b67f8347aed6635215a53041f700eab9f366a232527f1"
         }
     },
     "bin": "rake.exe",
