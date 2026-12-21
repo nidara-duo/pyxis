@@ -24,6 +24,7 @@ scoop install pyxis/rake
 | `concat` | The open-source CapCut alternative (with MCP) | [jub0t/Concat](https://github.com/jub0t/Concat) |
 | `deskdive` | Native desktop control for AI agents and coding tools | [lymvista/DeskDive](https://github.com/lymvista/DeskDive) |
 | `gemini-cli` | An open-source AI agent that brings the power of Gemini directly into your terminal | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) |
+| `glint` | A fast file explorer for Windows: every folder's size, instant search across NTFS drives, and ripgrep search inside files | [shadijhade/glint](https://github.com/shadijhade/glint) |
 | `goose` | Open source AI agent for coding, research, and automation (CLI) | [aaif-goose/goose](https://github.com/aaif-goose/goose) |
 | `herdr` | Desktop app for terminals and coding agents | [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) |
 | `imgpui` | Minimalist, GPU-accelerated desktop image viewer written in Rust with GPUI | [nidara-duo/imgpui](https://github.com/nidara-duo/imgpui) |
