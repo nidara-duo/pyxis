@@ -30,6 +30,7 @@ scoop install pyxis/rake
 | `imgpui` | Minimalist, GPU-accelerated desktop image viewer written in Rust with GPUI | [nidara-duo/imgpui](https://github.com/nidara-duo/imgpui) |
 | `kilocode` | The AI coding agent built for the terminal | [Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode) |
 | `mangodisk` | Safety-first disk cleaner and space analyzer with duplicate cleanup, app uninstall, and system optimization | [harry0703/MangoDisk](https://github.com/harry0703/MangoDisk) |
+| `moli` | Best headless browser for AI agents. Lite, Fast, High-Compatibility. Built in Rust | [lexmount/moli](https://github.com/lexmount/moli) |
 | `rake` | Scoop-compatible package manager for Windows written in Rust | [nidara-duo/rake](https://github.com/nidara-duo/rake) |
 | `rscode` | Visual Studio Code rebuilt in Rust | [rokartur/rscode](https://github.com/rokartur/rscode) |
 | `sculta` | Pure-Rust 3D modeling engine for AI agents (CLI + MCP server) | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) |
