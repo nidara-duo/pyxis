@@ -1,30 +1,30 @@
 {
-  "version": "0.4.7",
-  "description": "Pure-Rust 3D modeling engine for AI agents (CLI + MCP server)",
-  "homepage": "https://github.com/wrong-nebula/sculta",
-  "license": "GPL-3.0-or-later",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/wrong-nebula/sculta/releases/download/v0.4.7/sculta-windows-x86_64.zip",
-      "hash": "e3219806d314595138a8cba5ab9cbee6c8dc3f2d212ceaa5bbff75808eb30eea"
-    }
-  },
-  "bin": [
-    "sculta.exe",
-    "sculta-mcp.exe"
-  ],
-  "checkver": {
-    "github": "https://github.com/wrong-nebula/sculta"
-  },
-  "autoupdate": {
+    "version": "0.5.0",
+    "description": "Pure-Rust 3D modeling engine for AI agents (CLI + MCP server)",
+    "homepage": "https://github.com/wrong-nebula/sculta",
+    "license": "GPL-3.0-or-later",
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/wrong-nebula/sculta/releases/download/v$version/sculta-windows-x86_64.zip"
-      }
+        "64bit": {
+            "url": "https://github.com/wrong-nebula/sculta/releases/download/v0.5.0/sculta-windows-x86_64.zip",
+            "hash": "99af881e209b72d4fadd06d047e3b774b9e362570ac7c5f93041c22ee1a0a16c"
+        }
     },
-    "hash": {
-      "url": "$baseurl/sculta-windows-x86_64.sha256",
-      "regex": "$sha256\\s+$basename"
+    "bin": [
+        "sculta.exe",
+        "sculta-mcp.exe"
+    ],
+    "checkver": {
+        "github": "https://github.com/wrong-nebula/sculta"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/wrong-nebula/sculta/releases/download/v$version/sculta-windows-x86_64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/sculta-windows-x86_64.sha256",
+            "regex": "$sha256\\s+$basename"
+        }
     }
-  }
 }
