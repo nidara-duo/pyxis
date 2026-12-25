@@ -9,7 +9,13 @@
             "hash": "c6699966f2c8c6360f32b189d180a00ef461797206942d556ab397b789d0c7da"
         }
     },
-    "innosetup": true,
+    "installer": {
+        "script": [
+            "# Ardia's setup lists Ardia.exe, ArdiaApp.dll, chrome.dll, and chrome_elf.dll under {tmp} (dontcopy) before {app}.",
+            "# Without -a, innounp skips deduplicated copies and omits them from {app}.",
+            "Expand-InnoArchive -Path \"$dir\\$fname\" -DestinationPath \"$dir\" -Switches '-a' -Removal"
+        ]
+    },
     "bin": [
         [
             "Ardia.exe",
