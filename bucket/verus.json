@@ -1,12 +1,12 @@
 {
-    "version": "0.2026.12.20.7c69201",
+    "version": "0.2026.12.27.fb52791",
     "description": "Verified Rust for low-level systems code",
     "homepage": "https://github.com/verus-lang/verus",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/verus-lang/verus/releases/download/release/0.2026.12.20.7c69201/verus-0.2026.12.20.7c69201-x86-win.zip",
-            "hash": "0373944e284447ed43ad71d5d8bab454914e15152028d66a828d4f186f9b4a98",
+            "url": "https://github.com/verus-lang/verus/releases/download/release/0.2026.12.27.fb52791/verus-0.2026.12.27.fb52791-x86-win.zip",
+            "hash": "929d955bf76d53f192973bfa6284d91ba72979b774e50c0f546b551cf359a9be",
             "extract_dir": "verus-x86-win"
         }
     },
