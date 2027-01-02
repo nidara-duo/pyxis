@@ -1,0 +1,39 @@
+{
+    "version": "0.1.0",
+    "description": "The Treasures of Montezuma (Сокровища Монтесумы) match-3 game in Rust + macroquad",
+    "homepage": "https://github.com/nidara-duo/montesuma-rs",
+    "license": "Proprietary",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/nidara-duo/montesuma-rs/releases/download/v0.1.0/montesuma-rs-windows-x64.zip",
+            "hash": "f4a18f371b47724eec23ef7ff482aca5eb17fe7010b947f96e9b9e795a18953e"
+        }
+    },
+    "extract_dir": "montesuma-rs",
+    "bin": "montesuma-rs.exe",
+    "shortcuts": [
+        [
+            "montesuma-rs.exe",
+            "Сокровища Монтесумы"
+        ]
+    ],
+    "persist": [
+        [
+            "assets\\Data\\Players",
+            "Players"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/nidara-duo/montesuma-rs"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/nidara-duo/montesuma-rs/releases/download/v$version/montesuma-rs-windows-x64.zip"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
