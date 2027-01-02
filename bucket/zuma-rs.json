@@ -1,0 +1,39 @@
+{
+    "version": "0.1.0",
+    "description": "Новогодняя Зума — аркада в духе Zuma Deluxe на Rust с процедурной графикой, звуками и музыкой",
+    "homepage": "https://github.com/nidara-duo/zuma-rs",
+    "license": "Freeware",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/nidara-duo/zuma-rs/releases/download/v0.1.0/zuma-v0.1.0-windows-x64.zip",
+            "hash": "7d9e2735b628035948a578c04780d9afb1439bd62469bfc802c080710357d81a"
+        }
+    },
+    "extract_dir": "Новогодняя Зума (своя графика)",
+    "bin": [
+        [
+            "Новогодняя Зума.exe",
+            "zuma-rs"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Новогодняя Зума.exe",
+            "Новогодняя Зума"
+        ]
+    ],
+    "persist": "поздравление.txt",
+    "checkver": {
+        "github": "https://github.com/nidara-duo/zuma-rs"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/nidara-duo/zuma-rs/releases/download/v$version/zuma-v$version-windows-x64.zip"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}

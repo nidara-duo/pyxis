@@ -36,6 +36,7 @@ scoop install pyxis/rake
 | `rscode` | Visual Studio Code rebuilt in Rust | [rokartur/rscode](https://github.com/rokartur/rscode) |
 | `sculta` | Pure-Rust 3D modeling engine for AI agents (CLI + MCP server) | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) |
 | `verus` | Verified Rust for low-level systems code | [verus-lang/verus](https://github.com/verus-lang/verus) |
+| `zuma-rs` | Новогодняя Зума — аркада в духе Zuma Deluxe на Rust с процедурной графикой, звуками и музыкой | [nidara-duo/zuma-rs](https://github.com/nidara-duo/zuma-rs) |
 
 ## Updates
 
