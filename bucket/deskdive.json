@@ -11,7 +11,9 @@
     },
     "bin": "deskdive.exe",
     "checkver": {
-        "github": "https://github.com/lymvista/DeskDive"
+        "github": "https://api.github.com/repos/lymvista/DeskDive/releases?per_page=100",
+        "jsonpath": "$[?(@.draft == false && @.prerelease == false)].tag_name",
+        "regex": "(?:\"|^)[vV]?(\\d+(?:\\.\\d+)+)(?:\"|$)"
     },
     "autoupdate": {
         "architecture": {
