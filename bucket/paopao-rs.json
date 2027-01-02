@@ -1,0 +1,39 @@
+{
+    "version": "0.1.0",
+    "description": "«Зимние парочки» — новогодняя игра на Rust и macroquad",
+    "homepage": "https://github.com/nidara-duo/paopao-rs",
+    "license": "Freeware",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/nidara-duo/paopao-rs/releases/download/v0.1.0/parochki-windows-x64.zip",
+            "hash": "6f0674ce4bb3575624aefb8ff544de22f1c9c0b8d730b6031d7a7e7ba2b58555"
+        }
+    },
+    "extract_dir": "Зимние парочки",
+    "bin": [
+        [
+            "Зимние парочки.exe",
+            "paopao-rs"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Зимние парочки.exe",
+            "Зимние парочки"
+        ]
+    ],
+    "persist": "поздравление.txt",
+    "checkver": {
+        "github": "https://github.com/nidara-duo/paopao-rs"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/nidara-duo/paopao-rs/releases/download/v$version/parochki-windows-x64.zip"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
